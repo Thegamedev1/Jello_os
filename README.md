@@ -9,7 +9,7 @@ A simple ASCII operating system featuring a custom VGA text-mode driver and keyb
 
 ## Roadmap & Upcoming Updates
 * **File System Support:** Integrating basic file management directly into the kernel.
-* **Python-to-Assembly Toolchain:** Enabling simpler application development via a Python-to-assembly compiler layer.
+
 * **Bootloader & Kernel Refactoring:** Optimizing system initialization and memory management.
 * **System Files Integration:** Adding mandatory configuration and operational files for stability.
 
