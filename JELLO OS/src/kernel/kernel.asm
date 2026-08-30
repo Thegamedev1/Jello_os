@@ -33,11 +33,26 @@ entry:
     mov bl, 0x0F
     call GFX_SetColor
     call GFX_INIT
+   
 
-    mov bl, 0x0A            ; Bright green
+    
+
+    mov bl, 0x04       ; Bright red
     call GFX_SetColor
+    
     mov esi, 0x10000 + g_Hello  
     call GFX_PrintString
+
+    mov dl , 0
+    mov dh , 1
+    call GFX_SetCursor
+    mov bl, 0x0A      ; Bright red
+    call GFX_SetColor
+    mov esi, 0x10000 + g_CP
+    call GFX_PrintString
+
+
+
 
 main_kbd_loop:
     in al, 0x64             ; Read status port
@@ -145,6 +160,9 @@ main_kbd_loop:
     ; --- SPACE ---
     cmp al, 0x39
     je .print_space
+    ; --- Enter ---
+    cmp al, 0x1C
+    je Exshell
 
     jmp main_kbd_loop       ; Ignore all other keys
 
@@ -158,6 +176,8 @@ main_kbd_loop:
 
 .do_backspace:
     call GFX_Backspace
+
+    
     jmp main_kbd_loop
 
 ; --- NUMBER HANDLERS (Unshifted / Shifted) ---
@@ -322,6 +342,9 @@ main_kbd_loop:
 
     jmp main_kbd_loop       ; Loop back for next input
 
+Exshell:
+    call execute_shell_command
+
 EnableA20:
     [bits 16]
     call A20WaitInput
@@ -405,6 +428,7 @@ g_GDTDesc:  dw g_GDTDesc - g_GDT - 1
 shift_flag: db 0
 
 g_Hello:    db "Welcome to Jello OS (32 bit mode)", 0
-g_CP:       db "Jello OS all rights reserved (32 bit mode)", 0
+g_CP:       db "32/>", 0
 
-%include "grap_driver.asm"
+%include "sys/drivers/grap_driver.asm"
+%include "sys/shell.asm"
